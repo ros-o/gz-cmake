@@ -56,18 +56,15 @@ macro(ign_configure_build)
   endif (build_warnings)
 
   if(build_errors)
-    message(SEND_ERROR "-- BUILD ERRORS: These must be resolved before compiling.")
+    set(error_str "BUILD ERRORS: These must be resolved before compiling.")
     foreach(msg ${build_errors})
-      message(SEND_ERROR "-- ${msg}")
+      ign_string_append(error_str "-- ${msg}" DELIM "\n")
     endforeach()
-    message(SEND_ERROR "-- END BUILD ERRORS\n")
-
-    set(error_str "Errors encountered in build. Please see BUILD ERRORS above.")
 
     if(ign_configure_build_QUIT_IF_BUILD_ERRORS)
       message(FATAL_ERROR "${error_str}")
     else()
-      message(WARNING "${error_str}")
+      message(SEND_ERROR "${error_str}")
     endif()
 
   endif()
